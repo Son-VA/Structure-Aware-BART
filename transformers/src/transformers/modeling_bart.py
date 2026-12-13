@@ -500,9 +500,10 @@ class DecoderLayer(nn.Module):
 
 
         if config.action_graph:
+            action_heads = config.discourse_attn_head or config.actino_encoder_attn_head or 2
             self.action_attn = Attention(
                 self.embed_dim,
-                config.discourse_attn_head,
+                action_heads,
                 dropout=config.attention_dropout,
                 action_decoder_attention=True,
             )
