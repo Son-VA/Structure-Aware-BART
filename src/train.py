@@ -142,7 +142,6 @@ class SummarizationModule(BaseTransformer):
         gen_text = self.tokenizer.batch_decode(
             generated_ids, skip_special_tokens=True, clean_up_tokenization_spaces=True
         )
-        gen_text = [str(i.encode('utf-8'))[2:-1] for i in gen_text]
         #print(gen_text)
         return lmap(str.strip, gen_text)
 
